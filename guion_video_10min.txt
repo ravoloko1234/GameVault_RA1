@@ -1,0 +1,270 @@
+# GAMEVAULT — EXPLICACIÓN DEL CÓDIGO FUENTE
+
+## 0:00 – 0:40 | Presentación y estructura
+
+**ARCHIVO / CARPETA QUE DEBES MOSTRAR:**
+
+Abre el explorador de archivos y entra en:
+
+`C:\Users\warfr\Desktop\GameVault_RA1`
+
+Enseña las carpetas principales:
+- BackendController
+- MCPServer
+- FrontendConsola
+- FrontendWPF
+- FrontendMAUI
+- Repositorio
+
+**NARRACIÓN:**
+
+Hola, en este vídeo voy a explicar la arquitectura y las principales decisiones técnicas del proyecto GameVault.
+
+Se trata de una solución desarrollada con .NET y C#, organizada en varios proyectos independientes que se comunican entre sí.
+
+El objetivo es desarrollar un sistema de gestión de videojuegos con diferentes clientes, una API central, persistencia de datos e integración con inteligencia artificial mediante MCP.
+
+## 0:40 – 1:30 | API REST y organización del backend
+
+**ARCHIVOS QUE DEBES ABRIR:**
+
+1. `BackendController/Program.cs`
+2. `BackendController/Controllers/GamesController.cs`
+
+**QUÉ ENSEÑAR:**
+- En Program.cs, la configuración de servicios y el registro de dependencias.
+- En GamesController.cs, los métodos de consulta y las operaciones CRUD.
+
+**NARRACIÓN:**
+
+El backend está desarrollado utilizando ASP.NET Core Web API.
+
+La comunicación con los clientes se realiza mediante endpoints HTTP, siguiendo una arquitectura REST.
+
+El archivo Program.cs contiene la configuración inicial de la aplicación y el registro de los servicios necesarios.
+
+Por otro lado, GamesController gestiona las operaciones relacionadas con los videojuegos, incluyendo la consulta del catálogo, la búsqueda y las operaciones de creación, modificación y eliminación.
+
+De esta forma, centralizamos la lógica de acceso a través de una API que pueden utilizar los diferentes clientes.
+
+## 1:30 – 2:10 | Autenticación y JWT
+
+**ARCHIVO QUE DEBES ABRIR:**
+
+`BackendController/Controllers/AuthController.cs`
+
+**QUÉ ENSEÑAR:**
+- El método de inicio de sesión.
+- La comprobación de las credenciales.
+- La generación del token JWT.
+
+**NARRACIÓN:**
+
+El proyecto incorpora un sistema de autenticación mediante JWT.
+
+Este controlador recibe las credenciales del usuario y comprueba si son válidas.
+
+Las contraseñas se almacenan mediante un sistema de derivación criptográfica, evitando guardarlas directamente en texto plano.
+
+Cuando el usuario se autentica correctamente, se genera un token JWT que permite identificarlo en las siguientes peticiones a la API.
+
+Así conseguimos proteger el acceso a las funcionalidades que requieren autenticación.
+
+## 2:10 – 3:20 | Persistencia y patrón Repository
+
+**ARCHIVOS QUE DEBES ABRIR:**
+
+1. Carpeta `Repositorio/Interfaces`
+2. Carpeta `Repositorio/Implementaciones` (o la carpeta donde estén las implementaciones reales).
+3. `BackendController/Services/PersistenceResolver.cs`
+4. `BackendController/appsettings.json`
+
+**QUÉ ENSEÑAR:**
+- Una interfaz del repositorio de videojuegos.
+- La implementación de acceso a datos.
+- PersistenceResolver.cs, donde se selecciona la persistencia.
+- La configuración de conexión y modalidad de almacenamiento, ocultando cualquier contraseña.
+
+**NARRACIÓN:**
+
+Una parte importante del proyecto es la abstracción del acceso a datos.
+
+Para ello se utiliza el patrón Repository, que permite separar la lógica de negocio de la implementación concreta del almacenamiento.
+
+El proyecto contempla dos modalidades de persistencia.
+
+La primera utiliza DataSet, que permite trabajar con datos en memoria mediante un modelo desconectado.
+
+La segunda utiliza MySQL como base de datos relacional, con Entity Framework Core y el enfoque Code First.
+
+El archivo PersistenceResolver permite seleccionar la implementación correspondiente según la configuración.
+
+Esto facilita cambiar el sistema de almacenamiento sin tener que modificar toda la lógica de la aplicación.
+
+También se utilizan consultas LINQ para filtrar y trabajar con las colecciones de videojuegos.
+
+## 3:20 – 4:00 | Importación de datos CSV
+
+**ARCHIVOS QUE DEBES ABRIR:**
+
+1. `FrontendWPF/MainWindow.xaml.cs`
+2. `FrontendConsola/Program.cs`
+
+**QUÉ ENSEÑAR:**
+- En WPF, los métodos relacionados con la importación CSV.
+- En consola, la opción del menú que permite importar el archivo.
+
+**NARRACIÓN:**
+
+El catálogo inicial se obtiene de un conjunto de datos de videojuegos procedente de Kaggle.
+
+El archivo CSV contiene información sobre títulos, plataformas, géneros, editoras y ventas.
+
+La aplicación incorpora funcionalidades de importación que permiten cargar estos datos desde las interfaces correspondientes.
+
+En el cliente WPF podemos seleccionar el archivo CSV y elegir si queremos importar los datos a memoria o a MySQL.
+
+También existe una opción de importación desde el cliente de consola.
+
+De esta forma, podemos cargar una gran cantidad de registros sin tener que introducirlos manualmente.
+
+## 4:00 – 5:30 | Servidor MCP y herramientas
+
+**ARCHIVOS QUE DEBES ABRIR:**
+
+1. `MCPServer/Program.cs`
+2. `MCPServer/Tools/GameTools.cs`
+3. `MCPServer/Resources/GameResources.cs`
+4. `MCPServer/Prompts/GamePrompts.cs`
+5. `BackendController/Services/McpClient.cs`
+
+**QUÉ ENSEÑAR:**
+- En Program.cs, el endpoint MCP y la gestión de las peticiones JSON-RPC.
+- En GameTools.cs, las cuatro herramientas disponibles.
+- En GameResources.cs, el recurso del catálogo.
+- En GamePrompts.cs, el prompt disponible.
+- En McpClient.cs, cómo el backend se comunica con el servidor MCP.
+
+**NARRACIÓN:**
+
+El proyecto incorpora una integración mediante Model Context Protocol, conocido como MCP.
+
+El servidor MCP se encuentra separado del backend y expone herramientas especializadas para consultar la información del catálogo.
+
+Entre las herramientas implementadas encontramos search_games, que permite buscar videojuegos; game_stats, que obtiene estadísticas generales; top_selling_games, que devuelve los videojuegos más vendidos; y platform_sales, que agrupa las ventas por plataforma.
+
+Además de las herramientas, el servidor expone recursos y prompts relacionados con el catálogo.
+
+El archivo McpClient permite que el backend se comunique con el servidor MCP mediante mensajes JSON-RPC.
+
+De esta manera, el sistema puede utilizar las herramientas MCP sin que los clientes tengan que conocer su implementación interna.
+
+## 5:30 – 6:40 | Enrutamiento mediante reglas e inteligencia artificial
+
+**ARCHIVO QUE DEBES ABRIR:**
+
+`BackendController/Services/NaturalLanguageRouter.cs`
+
+Después, muestra:
+
+`BackendController/appsettings.json`
+
+Y, si necesitas enseñar la configuración de Ollama, muestra las variables de entorno en la terminal, pero sin enseñar contraseñas ni tokens.
+
+**QUÉ ENSEÑAR:**
+- La comprobación inicial de reglas y palabras clave.
+- La selección del modelo de lenguaje.
+- El método SelectMcpToolAsync.
+- La selección y validación de la herramienta MCP.
+- El mecanismo de respaldo cuando el LLM no está disponible.
+
+**NARRACIÓN:**
+
+Una de las partes más interesantes del proyecto es el enrutador de lenguaje natural.
+
+Su función es recibir una pregunta del usuario y decidir cómo debe procesarse.
+
+En primer lugar, se comprueban determinadas reglas y palabras clave para identificar consultas habituales.
+
+Cuando no se selecciona una regla manual, el sistema puede utilizar un modelo de lenguaje local.
+
+En este proyecto se ha integrado Ollama con el modelo Qwen3 de 4.000 millones de parámetros.
+
+El modelo recibe la pregunta y devuelve una selección estructurada de la herramienta MCP que considera más adecuada, junto con sus argumentos.
+
+El backend valida esa selección y ejecuta la herramienta correspondiente.
+
+Si el modelo no está configurado o devuelve una respuesta no válida, el sistema dispone de un mecanismo de respaldo que permite continuar utilizando MCP.
+
+## 6:40 – 7:30 | Cliente de consola
+
+**ARCHIVO QUE DEBES ABRIR:**
+
+`FrontendConsola/Program.cs`
+
+**QUÉ ENSEÑAR:**
+- El menú principal.
+- La opción de autenticación.
+- Las opciones de consulta y CRUD.
+- La opción de importación.
+- La opción de consulta MCP.
+
+**NARRACIÓN:**
+
+Para utilizar el sistema se han desarrollado diferentes clientes.
+
+El primero es un cliente de consola que permite realizar operaciones de autenticación, consulta, gestión de videojuegos, importación y consultas MCP mediante un menú de texto.
+
+Este cliente se comunica con el backend para ejecutar las operaciones, evitando duplicar la lógica principal del sistema.
+
+## 7:30 – 8:20 | Cliente WPF
+
+**ARCHIVOS QUE DEBES ABRIR:**
+
+1. `FrontendWPF/MainWindow.xaml`
+2. `FrontendWPF/MainWindow.xaml.cs`
+
+**QUÉ ENSEÑAR:**
+- En XAML, la estructura de la ventana y sus controles.
+- En MainWindow.xaml.cs, la carga del catálogo.
+- Los métodos de búsqueda y selección de videojuegos.
+- La gestión de importación y las operaciones CRUD.
+- La navegación hacia el chatbot y la configuración.
+
+**NARRACIÓN:**
+
+El segundo cliente es una aplicación de escritorio desarrollada con WPF.
+
+La interfaz está definida mediante XAML, mientras que el archivo MainWindow.xaml.cs contiene la lógica que controla las interacciones.
+
+Incluye el catálogo de videojuegos, la visualización Master/Detail, las opciones de configuración y persistencia, la importación de datos y el chatbot.
+
+Desde esta interfaz podemos consultar y gestionar los registros utilizando los servicios del backend.
+
+## 8:20 – 9:00 | Cliente MAUI y cierre
+
+**ARCHIVOS QUE DEBES ABRIR:**
+
+1. `FrontendMAUI/GamesPage.cs`
+2. `FrontendMAUI/AppShell.cs` (si existe con ese nombre; si no, muestra el archivo donde se configure la navegación).
+
+**QUÉ ENSEÑAR:**
+- La colección observable de videojuegos.
+- El CollectionView.
+- La búsqueda y la paginación.
+- Las operaciones CRUD.
+- La navegación hacia las distintas páginas.
+
+**NARRACIÓN:**
+
+Por último, el proyecto incorpora un cliente desarrollado con .NET MAUI.
+
+Este cliente permite utilizar GameVault en dispositivos Android y dispone de navegación, autenticación, consulta del catálogo, búsqueda y operaciones CRUD.
+
+Para mejorar el rendimiento, se utiliza una colección observable y una carga paginada de los resultados, evitando crear miles de elementos simultáneamente en pantalla.
+
+En conclusión, GameVault integra una API REST, persistencia en memoria y MySQL, diferentes clientes, importación de datos e inteligencia artificial mediante MCP.
+
+La separación de responsabilidades permite mantener una arquitectura modular y ampliar el proyecto en el futuro.
+
+Muchas gracias por vuestra atención.

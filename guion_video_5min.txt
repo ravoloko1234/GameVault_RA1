@@ -1,0 +1,39 @@
+El primer cliente es la aplicación de consola, desarrollada en C#.
+
+Su punto principal es el archivo Program.cs, donde se encuentra el menú de navegación y la lógica que permite al usuario seleccionar las diferentes operaciones.
+
+Desde este menú podemos registrar usuarios, iniciar sesión, consultar videojuegos, crear nuevos registros, modificarlos y eliminarlos.
+
+También incorpora una opción para importar datos desde un archivo CSV y otra para realizar consultas en lenguaje natural mediante MCP.
+
+La aplicación se comunica con la API REST utilizando peticiones HTTP, de manera que las operaciones de gestión se procesan desde el backend.
+
+Este cliente permite utilizar las funcionalidades principales del sistema sin necesidad de una interfaz gráfica.
+
+El segundo cliente es la aplicación de escritorio desarrollada con Windows Presentation Foundation, o WPF.
+
+La interfaz visual está definida en MainWindow.xaml, donde se organizan los controles y elementos que permiten interactuar con el catálogo.
+
+Por otro lado, MainWindow.xaml.cs contiene la lógica que controla las acciones del usuario.
+
+La aplicación incorpora una vista Master/Detail. En la parte principal tenemos el listado de videojuegos y, al seleccionar uno, podemos consultar su información detallada en otro panel.
+
+También permite crear, modificar y eliminar videojuegos, seleccionar el origen de persistencia, importar el catálogo desde un CSV y utilizar el chatbot de inteligencia artificial.
+
+Esta aplicación ofrece una interfaz gráfica completa para administrar el catálogo desde un ordenador.
+
+El tercer cliente está desarrollado utilizando .NET MAUI, lo que permite crear una aplicación multiplataforma.
+
+En este proyecto se ha utilizado una estructura de páginas para separar las diferentes funcionalidades.
+
+El archivo GamesPage.cs contiene la lógica principal de la pantalla del catálogo.
+
+Para mostrar los videojuegos se utiliza ObservableCollection junto con CollectionView, lo que permite actualizar la interfaz cuando cambian los datos.
+
+También se ha implementado una búsqueda y una carga paginada de resultados. De esta forma, no es necesario cargar todos los videojuegos de una sola vez, lo que mejora el rendimiento de la aplicación.
+
+Desde este cliente podemos consultar el catálogo, seleccionar videojuegos y realizar operaciones de creación, modificación y eliminación.
+
+Además, la navegación permite desplazarse entre las distintas pantallas de la aplicación, incluyendo el inicio de sesión y las consultas MCP.
+
+En esta demostración podemos ver GameVault funcionando en un emulador Android.

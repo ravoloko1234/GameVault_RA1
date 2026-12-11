@@ -1,0 +1,52 @@
+﻿services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Configura MYSQL_ROOT_PASSWORD en .env}
+      MYSQL_DATABASE: gamevault_ra1
+    ports:
+      - "3306:3306"
+    volumes:
+      - gamevault_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p\"$${MYSQL_ROOT_PASSWORD}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5080:8080"
+    environment:
+      ASPNETCORE_URLS: "http://+:8080"
+      Persistence__Mode: "MySql"
+      ConnectionStrings__MySql: "server=mysql;port=3306;database=gamevault_ra1;user=root;password=${MYSQL_ROOT_PASSWORD:?Configura MYSQL_ROOT_PASSWORD en .env};"
+      Mcp__BaseUrl: "http://mcp:5090"
+      Mcp__Router: "LLM"
+      Llm__BaseUrl: "${LLM_BASE_URL:-}"
+      Llm__ApiKey: "${LLM_API_KEY:-}"
+      Llm__Model: "${LLM_MODEL:-qwen3:4b}"
+      Mcp__ApiKey: "${MCP_INTERNAL_API_KEY:?Configura MCP_INTERNAL_API_KEY en .env}"
+      Jwt__Key: "${JWT_KEY:?Configura JWT_KEY en .env}"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+    ports:
+      - "5090:5090"
+    environment:
+      ASPNETCORE_URLS: "http://+:5090"
+      ApiBaseUrl: "http://api:8080"
+      ApiKey: "${MCP_INTERNAL_API_KEY:?Configura MCP_INTERNAL_API_KEY en .env}"
+    depends_on:
+      - api
+
+volumes:
+  gamevault_mysql_data:

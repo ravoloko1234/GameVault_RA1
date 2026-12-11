@@ -1,0 +1,42 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+.vs/
+.idea/
+.DS_Store
+.env
+.env.*
+!.env.example
+.kaggle/
+**/bin/
+**/obj/
+
+# Archivos locales y temporales
+.vs/
+.idea/
+TestResults/
+artifacts/
+publish/
+*.log
+*.tmp
+
+# Bases de datos locales
+*.db
+*.db-shm
+*.db-wal
+
+# Credenciales y certificados
+*.pfx
+*.p12
+*.key
+*.pem
+secrets.json
+appsettings.Development.json
+
+# Copias de seguridad
+*.bak
+
+data/*.csv

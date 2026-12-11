@@ -1,0 +1,44 @@
+@base = http://localhost:5080
+@token = {{login.response.body.token}}
+
+### Registrar usuario (una vez)
+POST {{base}}/api/auth/register
+Content-Type: application/json
+
+{ "username": "alumno", "password": "Cambiar123!" }
+
+### Iniciar sesión
+# @name login
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "username": "alumno", "password": "Cambiar123!" }
+
+### Listar videojuegos
+GET {{base}}/api/games
+Authorization: Bearer {{token}}
+
+### Crear videojuego
+POST {{base}}/api/games
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Juego de prueba",
+  "platform": "PC",
+  "genre": "Adventure",
+  "publisher": "Estudio RA1",
+  "year": 2026,
+  "northAmericaSales": 0.1,
+  "europeSales": 0.2,
+  "japanSales": 0.05,
+  "otherSales": 0.03,
+  "globalSales": 0.38
+}
+
+### Pregunta MCP
+POST {{base}}/api/games/ask
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "prompt": "¿Qué videojuegos tienen más ventas globales?" }

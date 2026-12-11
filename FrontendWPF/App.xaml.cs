@@ -1,0 +1,1 @@
+using System.Windows;namespace FrontendWPF;public partial class App:Application{}

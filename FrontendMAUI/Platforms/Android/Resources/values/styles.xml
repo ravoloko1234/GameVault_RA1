@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="Maui.MainTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <item name="android:windowActionModeOverlay">true</item>
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:colorAccent">#3157D5</item>
+  </style>
+
+  <style name="Maui.SplashTheme" parent="Maui.MainTheme">
+    <item name="android:windowBackground">@drawable/maui_splash_image</item>
+  </style>
+</resources>
